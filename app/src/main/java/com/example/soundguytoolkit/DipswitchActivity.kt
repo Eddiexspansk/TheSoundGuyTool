@@ -1,73 +1,78 @@
 package com.example.soundguytoolkit
 
-import android.annotation.SuppressLint
 import android.os.Bundle
-import android.view.View
-import android.widget.Button
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.SwitchCompat
-import kotlin.math.pow
+import androidx.core.view.children
+import androidx.core.widget.doAfterTextChanged
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.textfield.TextInputLayout
 
 class DipswitchActivity : AppCompatActivity() {
 
-    private val switches = arrayOfNulls<SwitchCompat>(9)
-    private lateinit var tvRes: TextView
-    private lateinit var etDmx: EditText
+    private lateinit var switches: List<DipSwitch>
+    private lateinit var field: TextInputLayout
+    private lateinit var input: EditText
+    private lateinit var summary: TextView
 
-    @SuppressLint("SetTextI18n", "UseSwitchCompatOrMaterialCode")
+    // Evita que el campo y los interruptores se actualicen en bucle
+    private var syncing = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dipswitch)
 
-        switches[0] = findViewById(R.id.switch1)
-        switches[1] = findViewById(R.id.switch2)
-        switches[2] = findViewById(R.id.switch3)
-        switches[3] = findViewById(R.id.switch4)
-        switches[4] = findViewById(R.id.switch5)
-        switches[5] = findViewById(R.id.switch6)
-        switches[6] = findViewById(R.id.switch7)
-        switches[7] = findViewById(R.id.switch8)
-        switches[8] = findViewById(R.id.switch9)
-        tvRes = findViewById(R.id.tv_valor_dmx)
-        etDmx = findViewById(R.id.et_dmx_number)
+        switches = findViewById<LinearLayout>(R.id.dip_row).children.filterIsInstance<DipSwitch>().toList()
+        field = findViewById(R.id.til_dmx)
+        input = findViewById(R.id.et_dmx_number)
+        summary = findViewById(R.id.tv_valor_dmx)
 
-        findViewById<View>(R.id.toolbar).setOnClickListener {
-            onBackPressed()
-        }
+        findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener { finish() }
 
-        // Asignamos un listener a cada switch
-        for (i in switches.indices) {
-            switches[i]?.setOnCheckedChangeListener { _, _ ->
-                // Calculamos el valor de DMX y lo mostramos en el textView
-                var dmxValue = 0
-                for (j in switches.indices) {
-                    if (switches[j]?.isChecked == true) {
-                        dmxValue += 2.0.pow(j.toDouble()).toInt()
-                    }
-                }
-                tvRes.text = "Valor de DMX: $dmxValue"
-            }
+        switches.forEachIndexed { index, switch ->
+            switch.position = index
+            switch.setOnCheckedChangeListener { _, _ -> sync { onSwitchesChanged() } }
         }
+        input.doAfterTextChanged { sync { onAddressTyped() } }
+    }
 
-        findViewById<Button>(R.id.btn_calc).setOnClickListener {
-            try {
-                val dmxValue = etDmx.text.toString().toInt()
-                if (dmxValue in 0..511) {
-                    // Movemos los switches en función del valor de DMX
-                    for (i in switches.indices) {
-                        switches[i]?.isChecked = (dmxValue and (1 shl i)) != 0
-                    }
-                    // Mostramos el valor de DMX en el textView
-                    tvRes.text = "Valor de DMX: $dmxValue"
-                } else {
-                    Toast.makeText(this, "Ingrese valor entre 1 y 511", Toast.LENGTH_SHORT).show()
-                }
-            } catch (e: Exception) {
-                Toast.makeText(this, "Ingrese un valor", Toast.LENGTH_SHORT).show()
-            }
+    private fun sync(action: () -> Unit) {
+        if (syncing) return
+        syncing = true
+        action()
+        syncing = false
+        updateSummary()
+    }
+
+    private fun onSwitchesChanged() {
+        val address = switches.filter { it.isChecked }.sumOf { 1 shl it.position }
+        input.setText(address.toString())
+        input.setSelection(input.text.length)
+        field.error = null
+    }
+
+    private fun onAddressTyped() {
+        val text = input.text.toString()
+        val address = if (text.isEmpty()) 0 else text.toIntOrNull()
+        val valid = address != null && address in 0..MAX_ADDRESS
+        field.error = if (valid) null else getString(R.string.dmx_error)
+        // Con una dirección no válida se bajan todos, para no indicar una configuración errónea
+        val bits = if (valid) address!! else 0
+        for (switch in switches) switch.isChecked = bits and (1 shl switch.position) != 0
+    }
+
+    private fun updateSummary() {
+        val on = switches.filter { it.isChecked }.map { it.position + 1 }
+        summary.text = when {
+            field.error != null -> getString(R.string.sin_lectura)
+            on.isEmpty() -> getString(R.string.dmx_ninguno)
+            else -> getString(R.string.dmx_activos, on.joinToString(", "))
         }
+    }
+
+    private companion object {
+        const val MAX_ADDRESS = 511
     }
 }

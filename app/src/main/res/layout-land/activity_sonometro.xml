@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".SonometroActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.Tape.Toolbar"
+        app:title="@string/sonometro" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <com.example.soundguytoolkit.LevelLadderView
+            android:id="@+id/level_ladder"
+            android:layout_width="116dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="20dp"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="20dp"
+            android:orientation="vertical">
+
+<TextView
+                    android:id="@+id/result_text_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="@string/sin_lectura"
+                    android:textAppearance="@style/Text.Readout"
+                    android:textSize="112sp"
+                    app:autoSizeMaxTextSize="112sp"
+                    app:autoSizeMinTextSize="40sp"
+                    app:autoSizeTextType="uniform" />
+
+<TextView
+                    android:id="@+id/tv_unit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dbc"
+                    android:textAppearance="@style/Text.Label"
+                    android:textColor="?attr/colorPrimary" />
+
+<TextView
+                    android:id="@+id/tv_peak"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/pico_vacio"
+                    android:textAppearance="@style/Text.Label"
+                    android:textColor="@color/ink" />
+
+<com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_measure"
+        style="@style/Widget.Action"
+        android:layout_marginTop="8dp"
+        android:text="@string/medir" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+<com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/toggle_weighting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:checkedButton="@+id/btn_dbc"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_dba"
+                        style="@style/Widget.Toggle"
+                        android:text="@string/dba" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_dbc"
+                        style="@style/Widget.Toggle"
+                        android:text="@string/dbc" />
+
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+<com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/toggle_time_weighting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:checkedButton="@+id/btn_fast"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_fast"
+                        style="@style/Widget.Toggle"
+                        android:text="@string/fast" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_slow"
+                        style="@style/Widget.Toggle"
+                        android:text="@string/slow" />
+
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+<com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_calibrate"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/calibrar"
+                    app:cornerRadius="10dp" />
+
+<TextView
+                    android:id="@+id/tv_calibration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/sin_calibrar"
+                    android:textAppearance="@style/Text.Body"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>

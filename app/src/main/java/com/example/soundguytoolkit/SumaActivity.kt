@@ -1,29 +1,31 @@
 package com.example.soundguytoolkit
 
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.EditText
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
+import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import java.lang.Double.parseDouble
-import java.util.Locale
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.textfield.TextInputLayout
 import kotlin.math.log10
 import kotlin.math.pow
-import kotlin.math.round
 
 class SumaActivity : AppCompatActivity() {
 
-    private lateinit var etInput: EditText
-    private lateinit var tvResult: TextView
-    private lateinit var rvLevels: RecyclerView
-    private lateinit var btnClearAll: Button
-    
+    private lateinit var field: TextInputLayout
+    private lateinit var result: TextView
+    private lateinit var list: RecyclerView
+    private lateinit var header: View
+    private lateinit var count: TextView
+    private lateinit var empty: View
+
     private val levels = mutableListOf<Double>()
     private val adapter = LevelsAdapter()
 
@@ -31,83 +33,96 @@ class SumaActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_suma)
 
-        etInput = findViewById(R.id.etx_insert_db)
-        tvResult = findViewById(R.id.res_db)
-        rvLevels = findViewById(R.id.rv_levels)
-        btnClearAll = findViewById(R.id.btn_clear_all)
+        field = findViewById(R.id.til_db)
+        result = findViewById(R.id.res_db)
+        list = findViewById(R.id.rv_levels)
+        header = findViewById(R.id.list_header)
+        count = findViewById(R.id.tv_count)
+        empty = findViewById(R.id.tv_empty)
 
-        rvLevels.layoutManager = LinearLayoutManager(this)
-        rvLevels.adapter = adapter
+        savedInstanceState?.getDoubleArray(STATE_LEVELS)?.let { levels.addAll(it.toList()) }
 
-        findViewById<View>(R.id.toolbar).setOnClickListener {
-            onBackPressed()
+        list.layoutManager = LinearLayoutManager(this)
+        list.adapter = adapter
+        list.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
+
+        findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener { finish() }
+        findViewById<View>(R.id.btn_suma).setOnClickListener { addLevel() }
+        field.editText?.doAfterTextChanged { field.error = null }
+        field.editText?.setOnEditorActionListener { _, _, event ->
+            // event solo llega con la tecla Intro de un teclado físico, al pulsar y al soltar.
+            // Devolver true deja el teclado abierto para añadir varias fuentes seguidas.
+            if (event == null || event.action == KeyEvent.ACTION_DOWN) addLevel()
+            true
         }
-
-        btnClearAll.setOnClickListener {
+        findViewById<View>(R.id.btn_clear_all).setOnClickListener {
             val size = levels.size
             levels.clear()
             adapter.notifyItemRangeRemoved(0, size)
-            updateCalculation()
+            update()
         }
+        update()
     }
 
-    private fun updateCalculation() {
-        if (levels.isEmpty()) {
-            tvResult.text = "0.0 dB"
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putDoubleArray(STATE_LEVELS, levels.toDoubleArray())
+    }
+
+    private fun addLevel() {
+        val level = field.readDecimal()
+        if (level == null) {
+            if (field.error == null) field.error = getString(R.string.numero_no_valido)
             return
         }
-        
-        var totalPower = 0.0
-        for (level in levels) {
-            totalPower += 10.0.pow(level / 10.0)
-        }
-        
-        val result = round(10.0 * log10(totalPower) * 100.0) / 100.0
-        tvResult.text = String.format(Locale.getDefault(), "%.2f dB", result)
+        levels.add(0, level)
+        adapter.notifyItemInserted(0)
+        list.scrollToPosition(0)
+        field.editText?.text?.clear()
+        update()
     }
 
-    fun onClickSuma(view: View) {
-        try {
-            val input = etInput.text.toString()
-            if (input.isNotEmpty()) {
-                val value = parseDouble(input)
-                levels.add(0, value) // Add to top
-                adapter.notifyItemInserted(0)
-                rvLevels.scrollToPosition(0)
-                etInput.setText("")
-                updateCalculation()
-            }
-        } catch (e: Exception) {
-            Toast.makeText(this, "Valor inválido", Toast.LENGTH_SHORT).show()
+    private fun update() {
+        val hasLevels = levels.isNotEmpty()
+        header.isVisible = hasLevels
+        empty.isVisible = !hasLevels
+        count.text = resources.getQuantityString(R.plurals.fuentes, levels.size, levels.size)
+        result.text = if (hasLevels) {
+            getString(R.string.suma_total_valor, 10.0 * log10(levels.sumOf { 10.0.pow(it / 10.0) }))
+        } else {
+            getString(R.string.sin_lectura)
         }
     }
 
-    inner class LevelsAdapter : RecyclerView.Adapter<LevelsAdapter.ViewHolder>() {
+    private inner class LevelsAdapter : RecyclerView.Adapter<ViewHolder>() {
 
-        inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-            val tvValue: TextView = view.findViewById(R.id.tv_level_value)
-            val btnDelete: Button = view.findViewById(R.id.btn_delete_level)
-        }
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_db_level, parent, false)
-            return ViewHolder(view)
-        }
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(
+            LayoutInflater.from(parent.context).inflate(R.layout.item_db_level, parent, false)
+        )
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val level = levels[position]
-            holder.tvValue.text = String.format(Locale.getDefault(), "%.1f dB", level)
-            holder.btnDelete.setOnClickListener {
-                val currentPos = holder.adapterPosition
-                if (currentPos != RecyclerView.NO_POSITION) {
-                    levels.removeAt(currentPos)
-                    notifyItemRemoved(currentPos)
-                    updateCalculation()
+            holder.value.text = getString(R.string.nivel_db, level)
+            holder.delete.contentDescription = getString(R.string.quitar, level)
+            holder.delete.setOnClickListener {
+                val index = holder.adapterPosition
+                if (index != RecyclerView.NO_POSITION) {
+                    levels.removeAt(index)
+                    notifyItemRemoved(index)
+                    update()
                 }
             }
         }
 
         override fun getItemCount() = levels.size
+    }
+
+    private class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val value: TextView = view.findViewById(R.id.tv_level_value)
+        val delete: View = view.findViewById(R.id.btn_delete_level)
+    }
+
+    private companion object {
+        const val STATE_LEVELS = "levels"
     }
 }

@@ -1,185 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
+    android:fillViewport="true"
     tools:context=".MainActivity">
 
-    <com.google.android.material.appbar.AppBarLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/colorSurface">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:title="Sound Guy Toolkit"
-            app:titleCentered="true"
-            app:titleTextColor="?attr/colorOnSurface" />
-
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-        <GridLayout
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:columnCount="2"
-            android:padding="12dp"
-            android:useDefaultMargins="true">
+            android:paddingTop="12dp"
+            android:paddingBottom="8dp"
+            android:text="@string/app_title"
+            android:textAppearance="@style/Text.Label"
+            android:textColor="@color/ink"
+            android:textSize="34sp" />
 
-            <!-- Sonómetro Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btn_sonometro_card"
-                style="?attr/materialCardViewFilledStyle"
-                android:layout_width="0dp"
-                android:layout_height="160dp"
-                android:layout_columnWeight="1"
-                app:cardBackgroundColor="?attr/colorPrimaryContainer"
-                app:cardCornerRadius="24dp">
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btn_sonometro_card"
+            style="@style/Widget.Home.Card">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Sonómetro"
-                        android:textAlignment="center"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/colorOnPrimaryContainer" />
+                <TextView
+                    style="@style/Widget.Home.Tape"
+                    android:background="@color/tape_sonometro"
+                    android:text="@string/sonometro" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Medición en tiempo real"
-                        android:textAlignment="center"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="?attr/colorOnPrimaryContainer" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    style="@style/Widget.Home.Description"
+                    android:text="@string/sonometro_desc"
+                    app:drawableEndCompat="@drawable/ic_sonometro" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-            <!-- DMX Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btn_dmx_card"
-                style="?attr/materialCardViewFilledStyle"
-                android:layout_width="0dp"
-                android:layout_height="160dp"
-                android:layout_columnWeight="1"
-                app:cardBackgroundColor="?attr/colorSecondaryContainer"
-                app:cardCornerRadius="24dp">
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btn_suma_card"
+            style="@style/Widget.Home.Card">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="DMX"
-                        android:textAlignment="center"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/colorOnSecondaryContainer" />
+                <TextView
+                    style="@style/Widget.Home.Tape"
+                    android:background="@color/tape_suma"
+                    android:text="@string/suma" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Dipswitch a binario"
-                        android:textAlignment="center"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="?attr/colorOnSecondaryContainer" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    style="@style/Widget.Home.Description"
+                    android:text="@string/suma_desc"
+                    app:drawableEndCompat="@drawable/ic_suma" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-            <!-- Atenuación Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btn_att_card"
-                style="?attr/materialCardViewFilledStyle"
-                android:layout_width="0dp"
-                android:layout_height="160dp"
-                android:layout_columnWeight="1"
-                app:cardBackgroundColor="?attr/colorTertiaryContainer"
-                app:cardCornerRadius="24dp">
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btn_att_card"
+            style="@style/Widget.Home.Card">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Distancia"
-                        android:textAlignment="center"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/colorOnTertiaryContainer" />
+                <TextView
+                    style="@style/Widget.Home.Tape"
+                    android:background="@color/tape_distancia"
+                    android:text="@string/distancia" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Atenuación SPL"
-                        android:textAlignment="center"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="?attr/colorOnTertiaryContainer" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    style="@style/Widget.Home.Description"
+                    android:text="@string/distancia_desc"
+                    app:drawableEndCompat="@drawable/ic_distancia" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-            <!-- Suma dB Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btn_suma_card"
-                style="?attr/materialCardViewFilledStyle"
-                android:layout_width="0dp"
-                android:layout_height="160dp"
-                android:layout_columnWeight="1"
-                app:cardBackgroundColor="?attr/colorSurfaceVariant"
-                app:cardCornerRadius="24dp">
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btn_dmx_card"
+            style="@style/Widget.Home.Card">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Suma dB"
-                        android:textAlignment="center"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                <TextView
+                    style="@style/Widget.Home.Tape"
+                    android:background="@color/tape_dmx"
+                    android:text="@string/dmx" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Suma de fuentes"
-                        android:textAlignment="center"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    style="@style/Widget.Home.Description"
+                    android:text="@string/dmx_desc"
+                    app:drawableEndCompat="@drawable/ic_dmx" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-        </GridLayout>
-
-    </androidx.core.widget.NestedScrollView>
-
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,12 +1,71 @@
 <resources>
     <string name="app_name">SoundGuyToolkit</string>
-    <string name="suma_db">Suma dB</string>
-    <string name="stop">Stop</string>
-    <string name="start">Start</string>
-    <string name="sistemas_pasivos">Sistemas pasivos</string>
-    <string name="calibrate">Calibrar</string>
+    <string name="app_title">SoundGuy Toolkit</string>
+    <string name="volver">Volver</string>
+
+    <string name="sonometro">Sonómetro</string>
+    <string name="sonometro_desc">Mide el nivel con el micrófono</string>
+    <string name="suma">Suma de dB</string>
+    <string name="suma_desc">Nivel total de varias fuentes</string>
+    <string name="distancia">Distancia</string>
+    <string name="distancia_desc">Nivel que llega a cada punto</string>
+    <string name="dmx">DMX</string>
+    <string name="dmx_desc">Dirección en los dipswitches</string>
+
+    <string name="medir">Medir</string>
+    <string name="detener">Detener</string>
+    <string name="sin_lectura">--</string>
+    <string name="nivel">%1$.0f</string>
+    <string name="pico">Pico %1$.0f dB</string>
+    <string name="pico_vacio">Pico --</string>
     <string name="dba">dB(A)</string>
     <string name="dbc">dB(C)</string>
     <string name="fast">Fast</string>
     <string name="slow">Slow</string>
+    <string name="calibrar">Calibrar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="sin_calibrar">Sin calibrar: valores orientativos</string>
+    <string name="calibrado">Calibrado con %1$+.1f dB</string>
+    <string name="calibrar_titulo">Calibrar en %1$s</string>
+    <string name="calibrar_mensaje">Pon tu sonómetro de referencia en %1$s junto al móvil y escribe lo que marca. Esta app marca %2$.1f dB.</string>
+    <string name="calibrar_campo">Nivel de referencia (dB)</string>
+    <string name="calibrar_sin_medir">Pulsa Medir antes de calibrar</string>
+    <string name="calibrar_fuera_de_rango">Escribe un nivel entre 20 y 140 dB</string>
+    <string name="sin_senal">No llega sonido. Comprueba que el micrófono no esté silenciado.</string>
+    <string name="calibracion_guardada">Calibración guardada</string>
+    <string name="microfono_sin_permiso">Para medir, permite el micrófono en los ajustes de la app</string>
+    <string name="microfono_error">No se puede usar el micrófono. Cierra otras apps que lo estén usando.</string>
+
+    <string name="numero_no_valido">Escribe un número válido</string>
+    <string name="mayor_que_cero">Debe ser mayor que 0</string>
+    <string name="nivel_db">%1$.1f dB</string>
+
+    <string name="suma_total">Nivel total</string>
+    <string name="suma_total_valor">%1$.1f dB</string>
+    <string name="suma_vacia">Añade el nivel de cada fuente para ver la suma</string>
+    <string name="suma_campo">Nivel de la fuente (dB)</string>
+    <string name="anadir">Añadir</string>
+    <string name="borrar_todo">Borrar todo</string>
+    <string name="quitar">Quitar %1$.1f dB</string>
+    <plurals name="fuentes">
+        <item quantity="one">%1$d fuente</item>
+        <item quantity="other">%1$d fuentes</item>
+    </plurals>
+
+    <string name="activo">Altavoz activo</string>
+    <string name="pasivo">Altavoz pasivo</string>
+    <string name="spl_1m">SPL máximo a 1 m (dB)</string>
+    <string name="sensibilidad">Sensibilidad a 1 W y 1 m (dB)</string>
+    <string name="potencia">Potencia del amplificador (W)</string>
+    <string name="distancia_m">Distancia (m)</string>
+    <string name="distancia_resultado">Nivel a esa distancia</string>
+    <string name="distancia_nota">Cálculo al aire libre: el nivel baja 6 dB cada vez que doblas la distancia. En una sala, los rebotes lo hacen bajar menos.</string>
+
+    <string name="dmx_campo">Dirección DMX (0 a 511)</string>
+    <string name="dmx_error">Escribe un número del 0 al 511</string>
+    <string name="dmx_on">ON</string>
+    <string name="dmx_ninguno">Todos los interruptores en OFF</string>
+    <string name="dmx_activos">Sube a ON: %1$s</string>
+    <string name="dmx_interruptor">Interruptor %1$d, valor %2$d</string>
+    <string name="dmx_nota">Toca los interruptores o escribe la dirección: lo uno cambia lo otro.</string>
 </resources>

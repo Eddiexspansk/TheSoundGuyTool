@@ -17,6 +17,8 @@
 
         <activity
             android:name=".SonometroActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Sonometro"
+            android:windowSoftInputMode="stateHidden|adjustResize"
             android:exported="false">
             <meta-data
                 android:name="android.app.lib_name"
@@ -24,6 +26,8 @@
         </activity>
         <activity
             android:name=".DipswitchActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Dmx"
+            android:windowSoftInputMode="stateHidden|adjustResize"
             android:exported="false">
 
             <meta-data
@@ -32,6 +36,8 @@
         </activity>
         <activity
             android:name=".DistanciaActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Distancia"
+            android:windowSoftInputMode="stateHidden|adjustResize"
             android:exported="false">
             <meta-data
                 android:name="android.app.lib_name"
@@ -39,6 +45,8 @@
         </activity>
         <activity
             android:name=".SumaActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Suma"
+            android:windowSoftInputMode="stateHidden|adjustResize"
             android:exported="false">
             <meta-data
                 android:name="android.app.lib_name"

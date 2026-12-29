@@ -1,5 +1,6 @@
 package com.example.soundguytoolkit
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -11,24 +12,15 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        findViewById<View>(R.id.btn_suma_card).setOnClickListener { v ->
-            val intent = Intent(v.context, SumaActivity::class.java)
-            startActivityForResult(intent, 0)
-        }
+        open(R.id.btn_sonometro_card, SonometroActivity::class.java)
+        open(R.id.btn_suma_card, SumaActivity::class.java)
+        open(R.id.btn_att_card, DistanciaActivity::class.java)
+        open(R.id.btn_dmx_card, DipswitchActivity::class.java)
+    }
 
-        findViewById<View>(R.id.btn_att_card).setOnClickListener { view ->
-            val intent2 = Intent(view.context, DistanciaActivity::class.java)
-            startActivityForResult(intent2, 0)
-        }
-
-        findViewById<View>(R.id.btn_dmx_card).setOnClickListener { view ->
-            val intent3 = Intent(view.context, DipswitchActivity::class.java)
-            startActivity(intent3)
-        }
-
-        findViewById<View>(R.id.btn_sonometro_card).setOnClickListener { view ->
-            val intent4 = Intent(view.context, SonometroActivity::class.java)
-            startActivity(intent4)
+    private fun open(cardId: Int, screen: Class<out Activity>) {
+        findViewById<View>(cardId).setOnClickListener {
+            startActivity(Intent(this, screen))
         }
     }
 }
