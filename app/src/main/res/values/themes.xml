@@ -1,6 +1,6 @@
 <resources>
     <style name="Theme.SoundGuyToolkit" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/tape_sonometro</item>
+        <item name="colorPrimary">@color/tape_medir</item>
         <item name="colorOnPrimary">@color/on_tape</item>
         <item name="colorSecondaryContainer">@color/panel_raised</item>
         <item name="colorOnSecondaryContainer">@color/ink</item>
@@ -16,17 +16,13 @@
         <item name="android:navigationBarColor">@color/chassis</item>
     </style>
 
-    <style name="Theme.SoundGuyToolkit.Sonometro" />
+    <style name="Theme.SoundGuyToolkit.Medir" />
 
-    <style name="Theme.SoundGuyToolkit.Suma">
-        <item name="colorPrimary">@color/tape_suma</item>
+    <style name="Theme.SoundGuyToolkit.Calcular">
+        <item name="colorPrimary">@color/tape_calcular</item>
     </style>
 
-    <style name="Theme.SoundGuyToolkit.Distancia">
-        <item name="colorPrimary">@color/tape_distancia</item>
-    </style>
-
-    <style name="Theme.SoundGuyToolkit.Dmx">
-        <item name="colorPrimary">@color/tape_dmx</item>
+    <style name="Theme.SoundGuyToolkit.Luces">
+        <item name="colorPrimary">@color/tape_luces</item>
     </style>
 </resources>

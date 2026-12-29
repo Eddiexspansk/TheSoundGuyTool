@@ -36,6 +36,10 @@ class DipswitchActivity : AppCompatActivity() {
             switch.setOnCheckedChangeListener { _, _ -> sync { onSwitchesChanged() } }
         }
         input.doAfterTextChanged { sync { onAddressTyped() } }
+
+        // Desde el patch se llega con la dirección del foco ya puesta
+        val address = intent.getIntExtra(EXTRA_ADDRESS, -1)
+        if (savedInstanceState == null && address >= 0) input.setText(address.toString())
     }
 
     private fun sync(action: () -> Unit) {
@@ -72,7 +76,8 @@ class DipswitchActivity : AppCompatActivity() {
         }
     }
 
-    private companion object {
+    companion object {
+        const val EXTRA_ADDRESS = "address"
         const val MAX_ADDRESS = 511
     }
 }

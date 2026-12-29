@@ -4,15 +4,15 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="@color/tape_sonometro"
+        android:fillColor="#7CC4E8"
         android:pathData="M30.5,70h9v5h-9zM30.5,63h9v5h-9zM30.5,56h9v5h-9z" />
     <path
-        android:fillColor="@color/tape_suma"
+        android:fillColor="#9BD8B0"
         android:pathData="M42.5,70h9v5h-9zM42.5,63h9v5h-9zM42.5,56h9v5h-9zM42.5,49h9v5h-9zM42.5,42h9v5h-9zM42.5,35h9v5h-9z" />
     <path
-        android:fillColor="@color/tape_distancia"
+        android:fillColor="#F4C95D"
         android:pathData="M54.5,70h9v5h-9zM54.5,63h9v5h-9zM54.5,56h9v5h-9zM54.5,49h9v5h-9zM54.5,42h9v5h-9z" />
     <path
-        android:fillColor="@color/tape_dmx"
+        android:fillColor="#F2A0B5"
         android:pathData="M66.5,70h9v5h-9zM66.5,63h9v5h-9z" />
 </vector>

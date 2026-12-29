@@ -6,7 +6,7 @@
     <path
         android:pathData="M4,20v-4M9.3,20V9M14.6,20V4M20,20v-8"
         android:strokeWidth="2"
-        android:strokeColor="@color/tape_sonometro"
+        android:strokeColor="@color/ink"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 </vector>

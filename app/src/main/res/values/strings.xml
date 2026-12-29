@@ -9,8 +9,8 @@
     <string name="suma_desc">Nivel total de varias fuentes</string>
     <string name="distancia">Distancia</string>
     <string name="distancia_desc">Nivel que llega a cada punto</string>
-    <string name="dmx">DMX</string>
-    <string name="dmx_desc">Dirección en los dipswitches</string>
+    <string name="dmx">Dipswitch</string>
+    <string name="dmx_desc">Interruptores de una dirección DMX</string>
 
     <string name="medir">Medir</string>
     <string name="detener">Detener</string>
@@ -68,4 +68,122 @@
     <string name="dmx_activos">Sube a ON: %1$s</string>
     <string name="dmx_interruptor">Interruptor %1$d, valor %2$d</string>
     <string name="dmx_nota">Toca los interruptores o escribe la dirección: lo uno cambia lo otro.</string>
+
+    <string name="grupo_medir">Medir y probar</string>
+    <string name="grupo_calcular">Calcular</string>
+    <string name="grupo_luces">Iluminación</string>
+
+    <string name="espectro">Espectro</string>
+    <string name="espectro_desc">Encuentra la frecuencia que acopla</string>
+    <string name="registro">Registro</string>
+    <string name="registro_desc">Nivel medio de todo el evento</string>
+    <string name="generador">Generador</string>
+    <string name="generador_desc">Ruido rosa, tonos y barrido</string>
+    <string name="retardo">Retardo</string>
+    <string name="retardo_desc">De metros a milisegundos</string>
+    <string name="tempo">Tempo</string>
+    <string name="tempo_desc">Tiempos de delay y reverb</string>
+    <string name="impedancia">Impedancia</string>
+    <string name="impedancia_desc">Carga total para el amplificador</string>
+    <string name="patch">Patch DMX</string>
+    <string name="patch_desc">Reparte direcciones entre focos</string>
+
+    <string name="hercios">%1$.0f Hz</string>
+    <string name="kilohercios">%1$.2f kHz</string>
+    <string name="milisegundos">%1$.1f ms</string>
+    <string name="metros">%1$.2f m</string>
+    <string name="un_decimal">%1$.1f</string>
+    <string name="sin_decimales">%1$.0f</string>
+    <string name="borrar">Borrar</string>
+    <string name="compartir">Compartir</string>
+
+    <string name="espectro_mas_fuerte">Frecuencia más fuerte</string>
+    <string name="espectro_inicial">Pulsa Medir para ver el sonido por bandas</string>
+    <string name="espectro_escuchando">Escuchando…</string>
+    <string name="espectro_detalle">Banda de %1$s en el ecualizador, a %2$.0f dB</string>
+    <string name="espectro_borrar_picos">Borrar picos</string>
+    <string name="espectro_grafica">Nivel por tercios de octava, de 20 Hz a 20 kHz</string>
+
+    <string name="registrar">Registrar</string>
+    <string name="pausar">Pausar</string>
+    <string name="leq_total">Nivel medio (LAeq)</string>
+    <string name="leq_vacio">Deja esta pantalla abierta durante el evento. Si sales, el registro se pausa.</string>
+    <string name="leq_duracion">Tiempo medido: %1$s</string>
+    <string name="leq_ahora">Ahora, dB(A)</string>
+    <string name="leq_15_min">Últimos 15 min</string>
+    <string name="leq_maximo">Máximo, dB(A)</string>
+    <string name="leq_pico">Pico, dB(C)</string>
+    <string name="leq_limite">Límite para los últimos 15 min (dB)</string>
+    <string name="leq_superado">Los últimos 15 min superan %1$.0f dB</string>
+    <string name="leq_grafica">Nivel medio de cada minuto</string>
+    <string name="leq_nota">Sirve para vigilar el nivel, pero no sustituye a un sonómetro homologado.</string>
+    <string name="leq_borrar_titulo">¿Borrar el registro?</string>
+    <string name="leq_borrar_mensaje">Se perderán todos los niveles medidos. No se puede deshacer.</string>
+    <string name="leq_no_guardado">No se ha podido guardar el registro. Comprueba el espacio libre.</string>
+    <string name="leq_informe">Registro de nivel iniciado el %1$s</string>
+    <string name="leq_por_minuto">Nivel medio de cada minuto medido:</string>
+
+    <string name="generador_senal">Señal</string>
+    <string name="generador_rosa">Ruido rosa</string>
+    <string name="generador_tono">Tono</string>
+    <string name="generador_barrido">Barrido</string>
+    <string name="generador_frecuencia">Frecuencia (Hz)</string>
+    <string name="generador_rango">Escribe una frecuencia entre 20 y 20000 Hz</string>
+    <string name="generador_nivel">Nivel de salida: %1$.0f dB</string>
+    <string name="generador_control_frecuencia">Frecuencia</string>
+    <string name="generador_control_nivel">Nivel de salida</string>
+    <string name="generador_db">%1$.0f dB</string>
+    <string name="generador_aviso">Empieza con el volumen bajo y súbelo poco a poco. Un tono fuerte puede dañar los agudos y los oídos.</string>
+    <string name="generador_error">No se puede reproducir sonido en este momento</string>
+    <string name="reproducir">Reproducir</string>
+
+    <string name="retardo_tiempo">Retardo</string>
+    <string name="retardo_distancia">Distancia</string>
+    <string name="retardo_a_ms">Metros a ms</string>
+    <string name="retardo_a_metros">ms a metros</string>
+    <string name="retardo_campo_ms">Tiempo (ms)</string>
+    <string name="retardo_temperatura">Temperatura del aire (°C)</string>
+    <string name="retardo_temperatura_error">Escribe una temperatura entre −40 y 60 °C</string>
+    <string name="retardo_velocidad">El sonido viaja a %1$.1f m/s</string>
+    <string name="retardo_nota">Para una torre de delay, mide la distancia desde la PA principal y pon este tiempo en la salida de la torre.</string>
+
+    <string name="tempo_campo">Tempo (BPM)</string>
+    <string name="tempo_valor">%1$.1f</string>
+    <string name="tempo_toca">Toca al ritmo</string>
+    <string name="tempo_ms">Tiempos en milisegundos</string>
+    <string name="tempo_normal">Normal</string>
+    <string name="tempo_puntillo">Puntillo</string>
+    <string name="tempo_tresillo">Tresillo</string>
+    <string-array name="figuras">
+        <item>Redonda</item>
+        <item>Blanca, 1/2</item>
+        <item>Negra, 1/4</item>
+        <item>Corchea, 1/8</item>
+        <item>Semicorchea, 1/16</item>
+        <item>Fusa, 1/32</item>
+    </string-array>
+
+    <string name="ohmios">%1$.1f Ω</string>
+    <string name="ohmios_enteros">%1$d Ω</string>
+    <string name="impedancia_total">Carga total</string>
+    <string name="impedancia_paralelo">En paralelo</string>
+    <string name="impedancia_serie">En serie</string>
+    <string name="impedancia_cajas">Añade cada caja del canal</string>
+    <string name="impedancia_anadir_caja">Añadir caja de %1$d ohmios</string>
+    <string name="impedancia_quitar_caja">Quitar caja de %1$d ohmios</string>
+    <string name="impedancia_vacia">Aún no hay cajas</string>
+    <string name="impedancia_minimo">Mínimo del amplificador (Ω)</string>
+    <string name="impedancia_baja">Por debajo del mínimo de %1$.1f Ω: no lo conectes así</string>
+    <string name="impedancia_correcta">Cumple el mínimo de %1$.1f Ω</string>
+    <string name="impedancia_nota">Si pasas el cable de una caja a la siguiente, están en paralelo. Mira el mínimo por canal en el manual; en modo puente suele ser el doble.</string>
+
+    <string name="patch_focos">Focos</string>
+    <string name="patch_canales">Canales</string>
+    <string name="patch_inicio">Empieza en</string>
+    <string name="patch_vacio">Escribe cuántos focos tienes, los canales de cada uno y la primera dirección</string>
+    <string name="patch_resumen">Termina en el canal %1$d del universo %2$d</string>
+    <string name="patch_rango">De 1 a %1$d</string>
+    <string name="patch_foco">Foco %1$d</string>
+    <string name="patch_direccion">U%1$d.%2$03d</string>
+    <string name="patch_sin_interruptores">Ponla en el menú del foco: no cabe en 9 interruptores</string>
 </resources>

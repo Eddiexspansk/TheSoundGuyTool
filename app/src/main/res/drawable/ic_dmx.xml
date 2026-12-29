@@ -6,13 +6,13 @@
     <path
         android:pathData="M3,5h18v14H3z"
         android:strokeWidth="2"
-        android:strokeColor="@color/tape_dmx"
+        android:strokeColor="@color/ink"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
     <path
         android:pathData="M8,9v3M12,12v3M16,9v3"
         android:strokeWidth="2"
-        android:strokeColor="@color/tape_dmx"
+        android:strokeColor="@color/ink"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 </vector>

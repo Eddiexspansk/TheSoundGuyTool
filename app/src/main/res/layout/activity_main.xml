@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
     tools:context=".MainActivity">
 
     <LinearLayout
+        android:id="@+id/groups"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -16,96 +15,9 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="12dp"
-            android:paddingBottom="8dp"
             android:text="@string/app_title"
             android:textAppearance="@style/Text.Label"
             android:textColor="@color/ink"
             android:textSize="34sp" />
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/btn_sonometro_card"
-            style="@style/Widget.Home.Card">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/Widget.Home.Tape"
-                    android:background="@color/tape_sonometro"
-                    android:text="@string/sonometro" />
-
-                <TextView
-                    style="@style/Widget.Home.Description"
-                    android:text="@string/sonometro_desc"
-                    app:drawableEndCompat="@drawable/ic_sonometro" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/btn_suma_card"
-            style="@style/Widget.Home.Card">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/Widget.Home.Tape"
-                    android:background="@color/tape_suma"
-                    android:text="@string/suma" />
-
-                <TextView
-                    style="@style/Widget.Home.Description"
-                    android:text="@string/suma_desc"
-                    app:drawableEndCompat="@drawable/ic_suma" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/btn_att_card"
-            style="@style/Widget.Home.Card">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/Widget.Home.Tape"
-                    android:background="@color/tape_distancia"
-                    android:text="@string/distancia" />
-
-                <TextView
-                    style="@style/Widget.Home.Description"
-                    android:text="@string/distancia_desc"
-                    app:drawableEndCompat="@drawable/ic_distancia" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/btn_dmx_card"
-            style="@style/Widget.Home.Card">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/Widget.Home.Tape"
-                    android:background="@color/tape_dmx"
-                    android:text="@string/dmx" />
-
-                <TextView
-                    style="@style/Widget.Home.Description"
-                    android:text="@string/dmx_desc"
-                    app:drawableEndCompat="@drawable/ic_dmx" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
     </LinearLayout>
 </ScrollView>

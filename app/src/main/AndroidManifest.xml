@@ -17,7 +17,7 @@
 
         <activity
             android:name=".SonometroActivity"
-            android:theme="@style/Theme.SoundGuyToolkit.Sonometro"
+            android:theme="@style/Theme.SoundGuyToolkit.Medir"
             android:windowSoftInputMode="stateHidden|adjustResize"
             android:exported="false">
             <meta-data
@@ -26,7 +26,7 @@
         </activity>
         <activity
             android:name=".DipswitchActivity"
-            android:theme="@style/Theme.SoundGuyToolkit.Dmx"
+            android:theme="@style/Theme.SoundGuyToolkit.Luces"
             android:windowSoftInputMode="stateHidden|adjustResize"
             android:exported="false">
 
@@ -36,7 +36,7 @@
         </activity>
         <activity
             android:name=".DistanciaActivity"
-            android:theme="@style/Theme.SoundGuyToolkit.Distancia"
+            android:theme="@style/Theme.SoundGuyToolkit.Calcular"
             android:windowSoftInputMode="stateHidden|adjustResize"
             android:exported="false">
             <meta-data
@@ -45,13 +45,51 @@
         </activity>
         <activity
             android:name=".SumaActivity"
-            android:theme="@style/Theme.SoundGuyToolkit.Suma"
+            android:theme="@style/Theme.SoundGuyToolkit.Calcular"
             android:windowSoftInputMode="stateHidden|adjustResize"
             android:exported="false">
             <meta-data
                 android:name="android.app.lib_name"
                 android:value="" />
         </activity>
+        <activity
+            android:name=".EspectroActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Medir"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            android:exported="false" />
+        <!-- Registro y Generador no se interrumpen al girar el móvil -->
+        <activity
+            android:name=".RegistroActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Medir"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name=".GeneradorActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Medir"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name=".RetardoActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Calcular"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            android:exported="false" />
+        <activity
+            android:name=".TempoActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Calcular"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            android:exported="false" />
+        <activity
+            android:name=".ImpedanciaActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Calcular"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            android:exported="false" />
+        <activity
+            android:name=".PatchActivity"
+            android:theme="@style/Theme.SoundGuyToolkit.Luces"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true">

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".GeneradorActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.Tape.Toolbar"
+        app:title="@string/generador" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/panel"
+                android:padding="16dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/generador_senal"
+                    android:textAppearance="@style/Text.Body" />
+
+                <TextView
+                    android:id="@+id/tv_readout"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/generador_rosa"
+                    android:maxLines="1"
+                    app:autoSizeMaxTextSize="64sp"
+                    app:autoSizeMinTextSize="28sp"
+                    app:autoSizeTextType="uniform"
+                    android:textAppearance="@style/Text.Readout" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/toggle_type"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:checkedButton="@+id/btn_pink"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_pink"
+                    style="@style/Widget.Toggle"
+                    android:text="@string/generador_rosa" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_tone"
+                    style="@style/Widget.Toggle"
+                    android:text="@string/generador_tono" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_sweep"
+                    style="@style/Widget.Toggle"
+                    android:text="@string/generador_barrido" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_frequency"
+                style="@style/Widget.Field"
+                android:hint="@string/generador_frecuencia">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_frequency"
+                    style="@style/Widget.Input"
+                    android:text="1000" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/slider_frequency"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/generador_control_frecuencia"
+                android:value="0.5"
+                android:valueFrom="0"
+                android:valueTo="1"
+                app:tickVisible="false"
+                app:trackColorInactive="@color/panel_raised" />
+
+            <TextView
+                android:id="@+id/tv_level"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textAppearance="@style/Text.Label.Small" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/slider_level"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/generador_control_nivel"
+                android:stepSize="1"
+                android:value="-20"
+                android:valueFrom="-60"
+                android:valueTo="0"
+                app:tickVisible="false"
+                app:trackColorInactive="@color/panel_raised" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/generador_aviso"
+                android:textAppearance="@style/Text.Body" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_play"
+        style="@style/Widget.Action"
+        android:layout_margin="16dp"
+        android:text="@string/reproducir" />
+</LinearLayout>
